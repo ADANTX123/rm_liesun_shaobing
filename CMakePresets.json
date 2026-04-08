@@ -1,0 +1,57 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "arm-debug",
+      "displayName": "ARM Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/cmake-build-arm-debug",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-toolchain.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_MAKE_PROGRAM": "C:/Program Files/JetBrains/CLion 2025.3.3/bin/ninja/win/x64/ninja.exe"
+      }
+    },
+    {
+      "name": "arm-release",
+      "displayName": "ARM Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/cmake-build-arm-release",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-toolchain.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_MAKE_PROGRAM": "C:/Program Files/JetBrains/CLion 2025.3.3/bin/ninja/win/x64/ninja.exe"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "arm-debug",
+      "configurePreset": "arm-debug",
+      "targets": [
+        "sentry_plus_firmware"
+      ]
+    },
+    {
+      "name": "keil-build",
+      "configurePreset": "arm-debug",
+      "targets": [
+        "keil_build"
+      ]
+    },
+    {
+      "name": "keil-rebuild",
+      "configurePreset": "arm-debug",
+      "targets": [
+        "keil_rebuild"
+      ]
+    }
+  ]
+}
